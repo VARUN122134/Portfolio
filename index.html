@@ -1,80 +1,490 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Varun C — Portfolio</title>
-    <style>
-      html, body { margin: 0; padding: 0; height: 100%; background: #0b0b12; color: #fff; font-family: system-ui, sans-serif; }
-      #threejs-container { position: fixed; inset: 0; z-index: 0; }
-      .content { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 6rem 1.5rem; }
-      h1 { font-size: 3rem; margin: 0 0 1rem; }
-      p { line-height: 1.6; opacity: .85; }
-      a { color: #6366f1; }
-    </style>
-  </head>
-  <body>
-    <div id="threejs-container"></div>
-    <main class="content">
-      <h1>Varun C</h1>
-      <p>Embedded systems &amp; AI developer. Founder of MOON &amp; Pyrose.</p>
-      <p>
-        <a href="https://github.com/VARUN122134">GitHub</a> ·
-        <a href="https://linkedin.com/in/varunc">LinkedIn</a> ·
-        <a href="mailto:mr.varun1980@gmail.com">Email</a>
-      </p>
-    </main>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-    <script>
-// 3D Photo Scene in Hero
-(function() {
-  const c = document.getElementById('threejs-container');
-  if (!c) return;
-  const w = c.clientWidth || window.innerWidth, h = c.clientHeight || window.innerHeight;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(75, w/h, .1, 1000);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(w, h); renderer.setPixelRatio(window.devicePixelRatio);
-  c.appendChild(renderer.domElement);
-  const geo = new THREE.PlaneGeometry(3.5, 4.5, 32, 32);
-  const plane = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: .2 }));
-  scene.add(plane);
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Varun C — ECE · VLSI · Battery Technology</title>
+  <meta name="description" content="Varun C is an Electronics and Communication Engineering student at Anna University, Chennai. He works on VLSI design, battery technology, embedded systems and AI projects, and is the founder of MOON &amp; Pyrose." />
+  <meta name="author" content="Varun C" />
+  <meta name="theme-color" content="#05050a" />
+  <link rel="canonical" href="https://varun122134.github.io/Portfolio/" />
 
-  function applyTexture(texture) {
-    plane.material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 1 });
-    plane.material.needsUpdate = true;
-  }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Varun C — Portfolio" />
+  <meta property="og:title" content="Varun C — ECE · VLSI · Battery Technology" />
+  <meta property="og:description" content="ECE student at Anna University, Chennai. VLSI and battery technology. Founder of MOON &amp; Pyrose. I build embedded systems and AI projects." />
+  <meta property="og:url" content="https://varun122134.github.io/Portfolio/" />
+  <meta property="og:image" content="https://varun122134.github.io/Portfolio/assets/profile.jpg" />
+  <meta property="og:image:width" content="469" />
+  <meta property="og:image:height" content="586" />
+  <meta property="og:image:alt" content="Portrait of Varun C" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Varun C — ECE · VLSI · Battery Technology" />
+  <meta name="twitter:description" content="ECE student at Anna University, Chennai. VLSI and battery technology. Founder of MOON &amp; Pyrose." />
+  <meta name="twitter:image" content="https://varun122134.github.io/Portfolio/assets/profile.jpg" />
 
-  const imagePaths = ['./assets/profile.png', './assets/profile.jpg'];
-  const loader = new THREE.TextureLoader();
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/profile.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  function loadNextImage(index) {
-    if (index >= imagePaths.length) {
-      plane.material = new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.5 });
-      return;
-    }
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Varun C, back to top">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span class="brand-name">Varun C</span>
+      </a>
 
-    loader.load(
-      imagePaths[index],
-      (tex) => applyTexture(tex),
-      undefined,
-      () => loadNextImage(index + 1)
-    );
-  }
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
+          <span class="sr-only">Open menu</span>
+        </button>
+        <div class="nav-panel" id="nav-panel">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+          <a class="btn btn-ghost btn-sm nav-resume" href="resume.pdf" target="_blank" rel="noopener">
+            Resume
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-  loadNextImage(0);
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-stars" id="stars" aria-hidden="true"></canvas>
+      <div class="hero-orb hero-orb-a" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-b" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="spotlight" aria-hidden="true"></div>
 
-  scene.add(new THREE.AmbientLight(0xffffff, .6));
-  const light = new THREE.PointLight(0x6366f1, 1); light.position.set(5,5,5); scene.add(light);
-  camera.position.z = 5;
-  let mx = 0, my = 0, tx = 0, ty = 0;
-  document.addEventListener('mousemove', e => { mx = (e.clientX-window.innerWidth/2)/100; my = (e.clientY-window.innerHeight/2)/100; });
-  function a() { requestAnimationFrame(a); tx += (mx-tx)*.05; ty += (my-ty)*.05; plane.rotation.y = tx*.2; plane.rotation.x = -ty*.2; renderer.render(scene,camera); }
-  a();
-  window.addEventListener('resize', () => {
-    const nw = c.clientWidth || window.innerWidth, nh = c.clientHeight || window.innerHeight;
-    camera.aspect = nw/nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
-  });
-})();
-    </script>
-  </body>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            ECE · Anna University · Chennai
+          </p>
+
+          <h1 class="hero-title reveal" id="hero-title">
+            Varun <span class="grad-text">C</span>
+          </h1>
+
+          <p class="hero-titleline reveal">
+            ECE student at Anna University <span aria-hidden="true">·</span> VLSI and battery technology <span aria-hidden="true">·</span> Founder of MOON &amp; Pyrose
+          </p>
+
+          <p class="hero-intro reveal">
+            I design digital circuits, study how batteries store power, and build embedded and AI projects that solve small, real problems.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#projects">
+              Explore my work
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download resume
+            </a>
+          </div>
+
+          <ul class="hero-socials reveal" aria-label="Social links">
+            <li>
+              <a href="https://github.com/VARUN122134" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/mr_varun_c" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.28 2.37 4.28 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/mr_varun_c" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:mr.varun1980@gmail.com" aria-label="Email">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <figure class="portrait">
+            <div class="portrait-frame">
+              <img src="assets/profile.jpg" width="469" height="586" alt="Portrait of Varun C in a dark shirt, standing outdoors in Chennai" fetchpriority="high" decoding="async" />
+            </div>
+            <figcaption class="sr-only">Varun C</figcaption>
+          </figure>
+          <div class="float-chip float-chip-a" aria-hidden="true"><span class="chip-dot"></span>VLSI</div>
+          <div class="float-chip float-chip-b" aria-hidden="true"><span class="chip-dot chip-dot-cyan"></span>Batteries</div>
+          <div class="float-chip float-chip-c" aria-hidden="true"><span class="chip-dot chip-dot-amber"></span>Embedded</div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About">
+        <span>Scroll</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="section-kicker reveal"><span class="section-num">01</span><span class="kicker-line" aria-hidden="true"></span>About</p>
+            <h2 class="section-title reveal" id="about-title">Chips, power, and the code <span class="grad-text">between them.</span></h2>
+            <div class="about-text reveal">
+              <p>I'm an Electronics and Communication Engineering student at Anna University in Chennai.</p>
+              <p>My main interest is VLSI design: how a few million transistors become a chip that works, and how to make that chip fast and efficient. I also study battery technology, because power is the limit on almost every device I want to build.</p>
+              <p>Outside class, I build embedded systems with Arduino and ESP32, and I use AI tools to prototype ideas faster. I'm the founder of MOON and Pyrose, where I learn by shipping real things.</p>
+            </div>
+            <ul class="about-tags reveal" aria-label="Focus areas">
+              <li>VLSI design</li>
+              <li>Battery technology</li>
+              <li>Embedded systems</li>
+              <li>AI projects</li>
+            </ul>
+          </div>
+
+          <aside class="now-card reveal" aria-label="Currently">
+            <p class="now-label">Currently</p>
+            <ul class="now-list">
+              <li>
+                <span class="now-icon" aria-hidden="true">◎</span>
+                <span><strong>Studying ECE</strong><br />Anna University, Chennai</span>
+              </li>
+              <li>
+                <span class="now-icon" aria-hidden="true">◈</span>
+                <span><strong>Focus</strong><br />VLSI design &amp; battery technology</span>
+              </li>
+              <li>
+                <span class="now-icon" aria-hidden="true">⌁</span>
+                <span><strong>Building</strong><br />Embedded systems &amp; AI projects</span>
+              </li>
+              <li>
+                <span class="now-icon" aria-hidden="true">✦</span>
+                <span><strong>Founder</strong><br />MOON &amp; Pyrose</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker reveal"><span class="section-num">02</span><span class="kicker-line" aria-hidden="true"></span>Skills</p>
+            <h2 class="section-title reveal" id="skills-title">What I work with, <span class="grad-text">honestly.</span></h2>
+          </div>
+          <p class="section-lead reveal">No percentages. Just the tools I use and how well I know them today.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+              </span>
+              <h3>VLSI &amp; digital design</h3>
+            </div>
+            <ul class="chips">
+              <li class="chip"><span>Verilog</span><em class="lv lv-learning">learning</em></li>
+              <li class="chip"><span>Digital logic</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>CMOS basics</span><em class="lv lv-learning">learning</em></li>
+              <li class="chip"><span>LTspice</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>Static timing</span><em class="lv lv-learning">learning</em></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 9h6v6H9zM12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+              </span>
+              <h3>Embedded systems</h3>
+            </div>
+            <ul class="chips">
+              <li class="chip"><span>Arduino</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>ESP32</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>Sensors &amp; actuators</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>UART · I2C · SPI</span><em class="lv lv-learning">learning</em></li>
+              <li class="chip"><span>PCB basics</span><em class="lv lv-learning">learning</em></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg>
+              </span>
+              <h3>Programming</h3>
+            </div>
+            <ul class="chips">
+              <li class="chip"><span>C</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>Python</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>MATLAB</span><em class="lv lv-learning">learning</em></li>
+              <li class="chip"><span>JavaScript</span><em class="lv lv-learning">learning</em></li>
+              <li class="chip"><span>Git &amp; GitHub</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>Linux</span><em class="lv lv-comfortable">comfortable</em></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
+              </span>
+              <h3>AI / ML tools</h3>
+            </div>
+            <ul class="chips">
+              <li class="chip"><span>Python for ML</span><em class="lv lv-learning">learning</em></li>
+              <li class="chip"><span>Prompt engineering</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>AI agent tools</span><em class="lv lv-learning">learning</em></li>
+              <li class="chip"><span>Data analysis</span><em class="lv lv-learning">learning</em></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>
+              </span>
+              <h3>Design &amp; productivity</h3>
+            </div>
+            <ul class="chips">
+              <li class="chip"><span>Figma</span><em class="lv lv-learning">learning</em></li>
+              <li class="chip"><span>Canva</span><em class="lv lv-comfortable">comfortable</em></li>
+              <li class="chip"><span>LaTeX</span><em class="lv lv-learning">learning</em></li>
+              <li class="chip"><span>Technical writing</span><em class="lv lv-comfortable">comfortable</em></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker reveal"><span class="section-num">03</span><span class="kicker-line" aria-hidden="true"></span>Projects</p>
+            <h2 class="section-title reveal" id="projects-title">Things I've built <span class="grad-text">and shipped.</span></h2>
+          </div>
+          <p class="section-lead reveal">Real work, real users, real bugs fixed.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-index" aria-hidden="true">01</span>
+              <a class="project-arrow" href="https://github.com/VARUN122134" target="_blank" rel="noopener" aria-label="Hostel Leave and Outpass System on GitHub">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <h3>Hostel Leave and Outpass System</h3>
+            <p>A full web app for hostel leave with four roles: student, caretaker, admin and HOD. It handles requests, approvals, PDF reports and a mobile build.</p>
+            <ul class="project-tags" aria-label="Project details">
+              <li>Web app</li>
+              <li>4 roles</li>
+              <li>PDF reports</li>
+            </ul>
+            <a class="project-link" href="https://github.com/VARUN122134" target="_blank" rel="noopener">
+              Code on GitHub
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-index" aria-hidden="true">02</span>
+              <a class="project-arrow" href="https://github.com/VARUN122134" target="_blank" rel="noopener" aria-label="Browser games on GitHub">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <h3>Browser Games</h3>
+            <p>Small games that run from one HTML file, including a neon space shooter with touch controls for phones.</p>
+            <ul class="project-tags" aria-label="Project details">
+              <li>Games</li>
+              <li>One file</li>
+              <li>Mobile controls</li>
+            </ul>
+            <a class="project-link" href="https://github.com/VARUN122134" target="_blank" rel="noopener">
+              Code on GitHub
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </article>
+        </div>
+
+        <!-- Add more projects here with the same .project-card markup. -->
+        <a class="more-projects reveal" href="https://github.com/VARUN122134" target="_blank" rel="noopener">
+          <span>
+            <strong>More projects on GitHub</strong>
+            <span>Experiments, coursework and work in progress.</span>
+          </span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATES ============ -->
+    <section class="section section-alt" id="certificates" aria-labelledby="certificates-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker reveal"><span class="section-num">04</span><span class="kicker-line" aria-hidden="true"></span>Certificates</p>
+            <h2 class="section-title reveal" id="certificates-title">Proof of <span class="grad-text">practice.</span></h2>
+          </div>
+          <p class="section-lead reveal">11 certificates. Click any card to view it larger. Use the arrow keys to move and Escape to close.</p>
+        </div>
+
+        <div class="cert-grid">
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/AI%20Fluency%20for%20Students.jpg" data-title="AI Fluency for Students">
+            <span class="cert-thumb"><img src="certificates/AI%20Fluency%20for%20Students.jpg" alt="Certificate: AI Fluency for Students" loading="lazy" decoding="async" width="800" height="618" /></span>
+            <span class="cert-meta"><span class="cert-title">AI Fluency for Students</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/AI%20for%20Beginners.jpg" data-title="AI for Beginners">
+            <span class="cert-thumb"><img src="certificates/AI%20for%20Beginners.jpg" alt="Certificate: AI for Beginners" loading="lazy" decoding="async" width="800" height="565" /></span>
+            <span class="cert-meta"><span class="cert-title">AI for Beginners</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/AI%20role%20in%20business.jpg" data-title="AI Role in Business">
+            <span class="cert-thumb"><img src="certificates/AI%20role%20in%20business.jpg" alt="Certificate: AI Role in Business" loading="lazy" decoding="async" width="800" height="565" /></span>
+            <span class="cert-meta"><span class="cert-title">AI Role in Business</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/Artical.jpg" data-title="Article">
+            <span class="cert-thumb"><img src="certificates/Artical.jpg" alt="Certificate: Article" loading="lazy" decoding="async" width="800" height="1037" /></span>
+            <span class="cert-meta"><span class="cert-title">Article</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/Data%20Science%20%26%20Analytics.jpg" data-title="Data Science &amp; Analytics">
+            <span class="cert-thumb"><img src="certificates/Data%20Science%20%26%20Analytics.jpg" alt="Certificate: Data Science and Analytics" loading="lazy" decoding="async" width="800" height="565" /></span>
+            <span class="cert-meta"><span class="cert-title">Data Science &amp; Analytics</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/Digital%20Marketing%20intern.jpg" data-title="Digital Marketing Intern">
+            <span class="cert-thumb"><img src="certificates/Digital%20Marketing%20intern.jpg" alt="Certificate: Digital Marketing Intern" loading="lazy" decoding="async" width="800" height="565" /></span>
+            <span class="cert-meta"><span class="cert-title">Digital Marketing Intern</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/Effective%20Presentations.jpg" data-title="Effective Presentations">
+            <span class="cert-thumb"><img src="certificates/Effective%20Presentations.jpg" alt="Certificate: Effective Presentations" loading="lazy" decoding="async" width="800" height="565" /></span>
+            <span class="cert-meta"><span class="cert-title">Effective Presentations</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/Fundamental%20of%20electronics.jpg" data-title="Fundamentals of Electronics">
+            <span class="cert-thumb"><img src="certificates/Fundamental%20of%20electronics.jpg" alt="Certificate: Fundamentals of Electronics" loading="lazy" decoding="async" width="800" height="446" /></span>
+            <span class="cert-meta"><span class="cert-title">Fundamentals of Electronics</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/Git%20%26%20GitHub.jpg" data-title="Git &amp; GitHub">
+            <span class="cert-thumb"><img src="certificates/Git%20%26%20GitHub.jpg" alt="Certificate: Git and GitHub" loading="lazy" decoding="async" width="800" height="566" /></span>
+            <span class="cert-meta"><span class="cert-title">Git &amp; GitHub</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/Introduction%20to%20Agent%20Skills.jpg" data-title="Introduction to Agent Skills">
+            <span class="cert-thumb"><img src="certificates/Introduction%20to%20Agent%20Skills.jpg" alt="Certificate: Introduction to Agent Skills" loading="lazy" decoding="async" width="800" height="618" /></span>
+            <span class="cert-meta"><span class="cert-title">Introduction to Agent Skills</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+
+          <button class="cert-card reveal" type="button" aria-haspopup="dialog" data-full="certificates/Professional%20Networking%20for%20Career%20Growth.jpg" data-title="Professional Networking for Career Growth">
+            <span class="cert-thumb"><img src="certificates/Professional%20Networking%20for%20Career%20Growth.jpg" alt="Certificate: Professional Networking for Career Growth" loading="lazy" decoding="async" width="800" height="565" /></span>
+            <span class="cert-meta"><span class="cert-title">Professional Networking for Career Growth</span><span class="cert-view" aria-hidden="true">View ↗</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <p class="section-kicker"><span class="section-num">05</span><span class="kicker-line" aria-hidden="true"></span>Contact</p>
+          <h2 class="contact-title" id="contact-title">Let's build something <span class="grad-text">that works.</span></h2>
+          <p class="contact-lead">Open to internships, student collaborations and interesting hardware or AI problems.</p>
+
+          <a class="contact-email" href="mailto:mr.varun1980@gmail.com">
+            <span>mr.varun1980@gmail.com</span>
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download resume
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/VARUN122134" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+              GitHub
+            </a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/mr_varun_c" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.28 2.37 4.28 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/mr_varun_c" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Varun C. Built with plain HTML, CSS and JavaScript.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Certificate viewer">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <p class="lightbox-count" id="lightbox-count">1 / 11</p>
+        <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Close certificate viewer">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <div class="lightbox-bottom">
+        <button class="lightbox-nav" type="button" id="lightbox-prev" aria-label="Previous certificate">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <button class="lightbox-nav" type="button" id="lightbox-next" aria-label="Next certificate">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+  <script src="assets/main.js" defer></script>
+</body>
 </html>
