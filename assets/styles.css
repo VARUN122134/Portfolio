@@ -1166,14 +1166,14 @@ button { font: inherit; color: inherit; }
 @media (max-width: 980px) {
   .hero { padding-top: 122px; }
   .hero-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 46px;
   }
   .hero-visual {
     width: min(78vw, 320px);
     margin-top: 6px;
   }
-  .hero-copy { text-align: left; }
+  .hero-copy { min-width: 0; text-align: left; }
   .hero-title { font-size: clamp(3.6rem, 13vw, 6.4rem); }
   .float-chip-a { left: -10%; }
   .float-chip-b { right: -10%; }
@@ -1240,8 +1240,8 @@ button { font: inherit; color: inherit; }
   .float-chip-a { top: 6%; left: 3%; }
   .float-chip-b { bottom: 16%; right: 3%; }
   .float-chip-c { display: none; }
-  .hero-actions { gap: 10px; margin-top: 26px; }
-  .hero-actions .btn { flex: 1 1 auto; padding: 0 18px; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 26px; }
+  .hero-actions .btn { flex: 0 0 auto; width: 100%; padding: 0 18px; }
   .hero-socials a { width: 44px; height: 44px; }
   .cert-grid { grid-template-columns: 1fr; }
   .cert-thumb { aspect-ratio: 16 / 10; }
