@@ -1,51 +1,360 @@
-<script>
-// 3D Photo Scene in Hero
-(function() {
-  const c = document.getElementById('threejs-container');
-  if (!c) return;
-  const w = c.clientWidth || 500, h = c.clientHeight || 600;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(75, w/h, .1, 1000);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(w, h); renderer.setPixelRatio(window.devicePixelRatio);
-  c.appendChild(renderer.domElement);
-  const geo = new THREE.PlaneGeometry(3.5, 4.5, 32, 32);
-  const plane = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: .2 }));
-  scene.add(plane);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06070c">
+<title>Varun C — ECE Student, Builder, Founder</title>
+<meta name="description" content="Varun C — Electronics & Communication Engineering student at Anna University. Embedded systems, AI, computer vision, full-stack products and VLSI. Founder of MooN, co-founder of Pyrose.">
+<meta name="author" content="Varun C">
+<meta property="og:title" content="Varun C — ECE Student, Builder, Founder">
+<meta property="og:description" content="From silicon to software. 30+ projects across embedded AI, computer vision, full-stack and VLSI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://varun122134.github.io/Portfolio/">
+<meta property="og:image" content="https://varun122134.github.io/Portfolio/assets/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Mr_Varun_C">
+<link rel="canonical" href="https://varun122134.github.io/Portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236d6bff'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='bold' text-anchor='middle' fill='%23fff'%3EVC%3C/text%3E%3C/svg%3E">
 
-  function applyTexture(texture) {
-    plane.material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 1 });
-    plane.material.needsUpdate = true;
-  }
-
-  const imagePaths = ['./assets/profile.png', './assets/profile.jpg'];
-  const loader = new THREE.TextureLoader();
-
-  function loadNextImage(index) {
-    if (index >= imagePaths.length) {
-      plane.material = new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.5 });
-      return;
-    }
-
-    loader.load(
-      imagePaths[index],
-      (tex) => applyTexture(tex),
-      undefined,
-      () => loadNextImage(index + 1)
-    );
-  }
-
-  loadNextImage(0);
-
-  scene.add(new THREE.AmbientLight(0xffffff, .6));
-  const light = new THREE.PointLight(0x6366f1, 1); light.position.set(5,5,5); scene.add(light);
-  camera.position.z = 5;
-  let mx, my, tx = 0, ty = 0;
-  document.addEventListener('mousemove', e => { mx = (e.clientX-window.innerWidth/2)/100; my = (e.clientY-window.innerHeight/2)/100; });
-  function a() { requestAnimationFrame(a); tx += (mx-tx)*.05; ty += (my-ty)*.05; plane.rotation.y = tx*.2; plane.rotation.x = -ty*.2; renderer.render(scene,camera); }
-  a();
-  window.addEventListener('resize', () => {
-    const nw = c.clientWidth || w, nh = c.clientHeight || h;
-    camera.aspect = nw/nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
-  });
-})();
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Varun C",
+  "jobTitle": "Electronics & Communication Engineering Student",
+  "email": "mailto:mr.varun1980@gmail.com",
+  "url": "https://varun122134.github.io/Portfolio/",
+  "image": "https://varun122134.github.io/Portfolio/assets/profile.jpg",
+  "address": { "@type": "PostalAddress", "addressLocality": "Trichy", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Anna University — University College of Engineering Ariyalur" },
+  "sameAs": [
+    "https://github.com/VARUN122134",
+    "https://linkedin.com/in/varunc",
+    "https://www.instagram.com/mr_varun_c/"
+  ]
+}
 </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Fixed WebGL backdrop -->
+<div class="scene" aria-hidden="true">
+  <canvas id="bg-canvas"></canvas>
+  <div class="scene-fade"></div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Varun C — back to top">
+    <span class="brand-mark">VC</span>
+    <span class="brand-text">Varun C<span class="brand-sub">ECE · Builder</span></span>
+  </a>
+
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#resume">Résumé</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a class="btn btn-ghost nav-resume" href="resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to internships &amp; collaborations
+        </p>
+
+        <h1 class="hero-title reveal" style="--d:.05s">
+          From <em>silicon</em> to <em>software</em>,<br>I build the <span class="nowrap">whole thing.</span>
+        </h1>
+
+        <p class="hero-lead reveal" style="--d:.12s">
+          I'm <strong>Varun C</strong> — a second-year Electronics &amp; Communication
+          Engineering student at Anna University. I design embedded systems,
+          computer-vision tools, trading platforms and full-stack products,
+          usually for problems I can see around me.
+        </p>
+
+        <div class="hero-cta reveal" style="--d:.18s">
+          <a class="btn btn-primary" href="#work">See the work <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+        </div>
+
+        <dl class="hero-stats reveal" style="--d:.24s">
+          <div><dt>Repositories</dt><dd>30<span>+</span></dd></div>
+          <div><dt>Certifications</dt><dd>11</dd></div>
+          <div><dt>Ventures</dt><dd>2</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:.1s">
+        <div class="portrait" id="portrait">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img src="assets/profile.jpg" alt="Portrait of Varun C" width="720" height="900" decoding="async">
+            <div class="portrait-sheen" aria-hidden="true"></div>
+          </div>
+          <span class="float-chip float-chip--1">ESP32 &amp; sensors</span>
+          <span class="float-chip float-chip--2">MediaPipe</span>
+          <span class="float-chip float-chip--3">FastAPI</span>
+          <span class="float-chip float-chip--4">Verilog</span>
+          <div class="ring" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Embedded C</span><span>Python</span><span>ESP32</span><span>Computer Vision</span><span>FastAPI</span><span>React</span><span>Supabase</span><span>Verilog</span><span>MediaPipe</span><span>LiteLLM</span><span>Flutter</span><span>Three.js</span>
+        <span>Embedded C</span><span>Python</span><span>ESP32</span><span>Computer Vision</span><span>FastAPI</span><span>React</span><span>Supabase</span><span>Verilog</span><span>MediaPipe</span><span>LiteLLM</span><span>Flutter</span><span>Three.js</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-head">
+      <p class="kicker reveal">01 — About</p>
+      <h2 class="section-title reveal" style="--d:.05s">Hardware instincts,<br><span class="grad">software ambition.</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p class="reveal">
+          My work sits where hardware meets software: ESP32 boards wired to sensors,
+          a vision model reading an eye blink, a trading dashboard streaming live P&amp;L,
+          and web apps a hostel or a coffee shop uses every day.
+        </p>
+        <p class="reveal" style="--d:.05s">
+          I founded <strong>MooN</strong>, a student innovation collective, and co-founded
+          <strong>Pyrose</strong>. Most of what I know came from shipping — building the
+          Hostel Management System for campus operations, writing Verilog for a digital
+          clock, teaching a webcam to understand hand gestures.
+        </p>
+        <p class="reveal" style="--d:.1s">
+          I prototype on real hardware, move fast with AI-assisted development, and care
+          about the last mile: something people can actually tap, scan and use.
+        </p>
+
+        <div class="venture-row reveal" style="--d:.15s">
+          <div class="venture">
+            <span class="venture-role">Founder</span>
+            <span class="venture-name">MooN</span>
+          </div>
+          <div class="venture">
+            <span class="venture-role">Co-founder</span>
+            <span class="venture-name">Pyrose</span>
+          </div>
+          <div class="venture">
+            <span class="venture-role">Based in</span>
+            <span class="venture-name">Trichy, TN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card reveal">
+          <h3>Hardware &amp; Embedded</h3>
+          <p>ESP32, ESP32-CAM, NodeMCU, Arduino, sensor interfacing (I²C / SPI / UART), breadboard prototyping.</p>
+        </article>
+        <article class="skill-card reveal" style="--d:.04s">
+          <h3>AI &amp; Vision</h3>
+          <p>OpenCV, MediaPipe, ChromaDB vector memory, LLM orchestration with LiteLLM, real-time inference.</p>
+        </article>
+        <article class="skill-card reveal" style="--d:.08s">
+          <h3>Full-stack</h3>
+          <p>FastAPI, React, Next.js, Vite, Supabase, Firebase, Capacitor for Android APKs.</p>
+        </article>
+        <article class="skill-card reveal" style="--d:.12s">
+          <h3>Quant &amp; Finance</h3>
+          <p>Fyers &amp; Angel One APIs, EMA/RSI/Supertrend strategies, WebSocket P&amp;L, backtesting.</p>
+        </article>
+        <article class="skill-card reveal" style="--d:.16s">
+          <h3>Languages</h3>
+          <p>C, C++, Embedded C, Python, JavaScript, TypeScript, Dart, Verilog.</p>
+        </article>
+        <article class="skill-card reveal" style="--d:.2s">
+          <h3>VLSI &amp; Digital</h3>
+          <p>Verilog design, cascading counters, BCD-to-7-segment decoding, Icarus Verilog and Verilator.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section section--work" id="work">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="kicker reveal">02 — Selected work</p>
+        <h2 class="section-title reveal" style="--d:.05s">Thirty things,<br><span class="grad">actually shipped.</span></h2>
+      </div>
+      <p class="section-note reveal" style="--d:.1s">
+        A full index of my public repositories — from campus systems in daily use
+        to late-night hardware experiments.
+      </p>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="Filter projects by category">
+      <button class="chip is-active" data-filter="all" aria-pressed="true">All <span class="chip-count">30</span></button>
+      <button class="chip" data-filter="ai" aria-pressed="false">AI</button>
+      <button class="chip" data-filter="fullstack" aria-pressed="false">Full-stack</button>
+      <button class="chip" data-filter="web" aria-pressed="false">Web</button>
+      <button class="chip" data-filter="vision" aria-pressed="false">Vision</button>
+      <button class="chip" data-filter="mobile" aria-pressed="false">Mobile</button>
+      <button class="chip" data-filter="hardware" aria-pressed="false">Hardware</button>
+      <button class="chip" data-filter="vlsi" aria-pressed="false">VLSI</button>
+      <button class="chip" data-filter="quant" aria-pressed="false">Quant</button>
+      <button class="chip" data-filter="three-d" aria-pressed="false">3D</button>
+    </div>
+
+    <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
+    <div class="work-grid" id="workGrid"></div>
+    <noscript>
+      <p class="empty-state">
+        The project index needs JavaScript. You can browse everything directly on
+        <a href="https://github.com/VARUN122134?tab=repositories">GitHub</a>.
+      </p>
+    </noscript>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="section" id="certificates">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="kicker reveal">03 — Certificates</p>
+        <h2 class="section-title reveal" style="--d:.05s">Always <span class="grad">learning.</span></h2>
+      </div>
+      <p class="section-note reveal" style="--d:.1s">
+        Eleven certificates across AI fluency, data science, electronics, Git and
+        professional skills. Select one to open it.
+      </p>
+    </div>
+
+    <div class="cert-grid" id="certGrid"></div>
+  </section>
+
+  <!-- RESUME -->
+  <section class="section" id="resume">
+    <div class="section-head">
+      <p class="kicker reveal">04 — Résumé</p>
+      <h2 class="section-title reveal" style="--d:.05s">The one-page <span class="grad">version.</span></h2>
+    </div>
+
+    <div class="resume-grid">
+      <div class="resume-card reveal">
+        <div class="resume-top">
+          <span class="file-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          </span>
+          <div>
+            <h3>Varun C — Résumé</h3>
+            <p>ECE undergraduate · Embedded &amp; AI developer · 2 pages, PDF</p>
+          </div>
+        </div>
+        <div class="resume-actions">
+          <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="resume.pdf" download>Download</a>
+        </div>
+      </div>
+
+      <dl class="fact-list reveal" style="--d:.08s">
+        <div>
+          <dt>Education</dt>
+          <dd>B.E. Electronics &amp; Communication Engineering<br><span>Anna University · UCE Ariyalur · 2029</span></dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>Embedded systems, applied AI, computer vision, full-stack products</dd>
+        </div>
+        <div>
+          <dt>Leadership</dt>
+          <dd>Founder — MooN · Co-founder — Pyrose</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>Trichy, Tamil Nadu, India</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section--contact" id="contact">
+    <div class="contact-inner">
+      <p class="kicker reveal">05 — Contact</p>
+      <h2 class="contact-title reveal" style="--d:.05s">Got a problem<br>worth <span class="grad">building for?</span></h2>
+      <p class="contact-lead reveal" style="--d:.1s">
+        I'm open to internships, student collaborations and hardware or software
+        projects that need someone who can take them from sketch to shipped.
+      </p>
+
+      <div class="contact-actions reveal" style="--d:.15s">
+        <a class="btn btn-primary btn-lg" href="mailto:mr.varun1980@gmail.com?subject=Let%27s%20build%20something">Email me <span aria-hidden="true">→</span></a>
+        <button class="btn btn-outline btn-lg" id="copyEmail" data-email="mr.varun1980@gmail.com">
+          <span class="copy-label">Copy email</span>
+        </button>
+      </div>
+
+      <ul class="social-list reveal" style="--d:.2s">
+        <li><a href="https://github.com/VARUN122134" target="_blank" rel="noopener"><span>GitHub</span><em>@VARUN122134</em></a></li>
+        <li><a href="https://linkedin.com/in/varunc" target="_blank" rel="noopener"><span>LinkedIn</span><em>/in/varunc</em></a></li>
+        <li><a href="https://www.instagram.com/mr_varun_c/" target="_blank" rel="noopener"><span>Instagram</span><em>@mr_varun_c</em></a></li>
+        <li><a href="https://wa.me/919489610076" target="_blank" rel="noopener"><span>WhatsApp</span><em>+91 94896 10076</em></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--sm">VC</span>
+      <p>Varun C · Trichy, India</p>
+    </div>
+    <p class="footer-note">Designed &amp; built by hand. WebGL, no framework.</p>
+    <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate viewer" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close certificate viewer">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous certificate">&#8249;</button>
+  <figure class="lb-figure">
+    <img id="lbImg" alt="">
+    <figcaption>
+      <span id="lbCaption"></span>
+      <span class="lb-counter" id="lbCounter"></span>
+    </figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next certificate">&#8250;</button>
+</div>
+
+<script src="js/vendor/three.min.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
